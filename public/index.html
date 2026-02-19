@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Receptionist - Voice AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 1rem;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .hotel-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #f4d03f, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #a0aec0;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .room-url {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #f4d03f;
+        }
+
+        .room-url-label {
+            color: #718096;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .join-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f4d03f 0%, #e67e22 100%);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(244, 208, 63, 0.3);
+        }
+
+        .join-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(244, 208, 63, 0.5);
+        }
+
+        .instructions {
+            margin-top: 2rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .instructions h3 {
+            color: #f4d03f;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .instructions ol {
+            padding-left: 1.2rem;
+            color: #a0aec0;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hotel-icon">🏨</div>
+        <h1>Grand Hotel</h1>
+        <p class="subtitle">AI Voice Receptionist</p>
+        
+        <div class="room-url-label">Your Room URL</div>
+        <div class="room-url" id="roomUrl">Loading...</div>
+        
+        <a href="#" id="joinButton" class="join-button">
+            🎤 Join Voice Call
+        </a>
+        
+        <div class="status-badge" id="statusBadge">Ready</div>
+
+        <div class="instructions">
+            <h3>How to use:</h3>
+            <ol>
+                <li>Click <strong>"Join Voice Call"</strong> to open the room</li>
+                <li><strong>Allow microphone access</strong> when prompted</li>
+                <li><strong>Unmute your mic</strong> in the bottom toolbar</li>
+                <li>Say hello to the receptionist!</li>
+                <li>Ask about: check-in times, amenities, room service, restaurant hours</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Room URL - update this or fetch dynamically
+        const ROOM_URL = 'https://aisysstudio.daily.co/xpEgiRPA6zlbx6H96RLa';
+        
+        document.getElementById('roomUrl').textContent = ROOM_URL;
+        document.getElementById('joinButton').href = ROOM_URL;
+        
+        // Check if already in a call
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('in_call') === '1') {
+            document.getElementById('statusBadge').textContent = 'In Call';
+            document.getElementById('statusBadge').style.background = '#e67e22';
+        }
+    </script>
+</body>
+</html>

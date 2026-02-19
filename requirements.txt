@@ -1,0 +1,8 @@
+# Hotel Receptionist Voice AI
+# Core dependencies
+pipecat-ai[daily,deepgram,google,cartesia]
+python-dotenv
+aiohttp
+loguru
+fastapi
+uvicorn
