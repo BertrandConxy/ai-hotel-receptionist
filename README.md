@@ -42,7 +42,7 @@ The receptionist can handle:
 
 2. **Create virtual environment (optional but recommended):**
    ```bash
-   python3.11 -m venv venv
+   python -m venv venv
    source venv/bin/activate
    ```
 
@@ -79,18 +79,18 @@ CARTESIA_API_KEY=your_cartesia_api_key
 
 1. **Create a room:**
    ```bash
-   python3.11 create_room.py
+   python create_room.py
    ```
 
 2. **Start a local web server:**
    ```bash
    cd public
-   python3.11 -m http.server 8000
+   python -m http.server 8000
    ```
 
 3. **Run the bot:**
    ```bash
-   python3.11 bot.py --direct Or /opt/homebrew/bin/python3.11 bot.py --direct Whatever that works
+   python bot.py --direct Or /opt/homebrew/bin/python3.11 bot.py --direct Whatever that works
    ```
 
 4. **Join the call:**
@@ -107,7 +107,7 @@ If you already have a Daily room URL, you can run directly:
 DAILY_ROOM_URL=https://your-room-url.daily.co/xxx
 
 # Run the bot
-python3.11 bot.py --direct
+python bot.py --direct
 ```
 
 ---
